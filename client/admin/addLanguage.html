@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add Language</title>
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+  <body>
+    <div class="form-container">
+      <h2>Add Language</h2>
+      <input type="text" id="languageName" placeholder="Enter language name" />
+      <button onclick="addLanguage()">Add</button>
+    </div>
+    <script type="module">
+      import { createLanguage } from "../js/admin.js";
+
+      window.addLanguage = async () => {
+        const name = document.getElementById("languageName").value;
+
+        if (!name) {
+          alert("Enter language name");
+          return;
+        }
+
+        try {
+          const res = await createLanguage(name); // ✅ FIXED
+
+          alert(res.message || "Language added successfully");
+
+          setTimeout(() => {
+            window.location.href = "/admin/dashboard.html";
+          }, 500);
+        } catch (err) {
+          console.log(err);
+        }
+      };
+    </script>
+  </body>
+</html>

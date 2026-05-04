@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Languages</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <!-- 🔝 LOGO -->
+    <div class="top-logo">
+      <img src="./assets/ap_logo.png" alt="Logo" />
+    </div>
+
+    <!-- 🧭 NAVBAR -->
+    <div class="navbar">
+      <a href="./index.html">Home</a>
+      <a href="./languages.html">Languages</a>
+      <a href="./login.html">Login</a>
+    </div>
+
+    <!-- 🌐 LANGUAGE LIST -->
+    <div class="container">
+      <h2>Languages</h2>
+      <div id="languageList" class="card-row"></div>
+    </div>
+
+    <!-- 📘 ENTRIES -->
+    <div class="container">
+      <h2 id="entryTitle"></h2>
+      <div id="entryList" class="entry-row"></div>
+    </div>
+
+    <!-- SCRIPT -->
+    <script type="module">
+      import { loadLanguages } from "./js/learner.js";
+
+      // Override click behavior
+      window.openLanguage = (id, name) => {
+        window.location.href = `displayWords.html?lang=${id}&name=${encodeURIComponent(name)}`;
+      };
+
+      loadLanguages();
+    </script>
+  </body>
+</html>

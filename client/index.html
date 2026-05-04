@@ -1,0 +1,140 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Digital Dictionary</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <!-- 🔝 TOP LOGO -->
+    <div class="top-logo">
+      <img src="./assets/ap_logo.png" alt="Arunachal Pradesh Logo" />
+    </div>
+
+    <!-- 🧭 NAVBAR -->
+    <div class="navbar">
+      <a href="#" onclick="goHome(event)">Home</a>
+      <a href="./languages.html">Languages</a>
+      <a href="./login.html">Login</a>
+    </div>
+
+    <!-- 🌄 HERO SECTION -->
+    <div class="hero-section" id="heroSection">
+      <div class="hero-left">
+        <h1>Welcome to Arunachal Pradesh</h1>
+
+        <p>
+          Arunachal Pradesh, known as the <b>Land of the Rising Sun</b>, is one
+          of India's most culturally rich and naturally diverse states.
+        </p>
+
+        <p>
+          This digital dictionary preserves indigenous languages like
+          <b>Adi, Nyishi, Galo, Tagin, and Apatani</b> through audio, images,
+          and meaning-based learning.
+        </p>
+      </div>
+
+      <div class="hero-right">
+        <img src="./assets/Arunachal_Pradesh-Map.jpg" alt="Map" />
+      </div>
+    </div>
+
+    <!-- 🌟 FEATURED -->
+    <div class="section-header">Featured Words</div>
+
+    <div class="featured-section">
+      <div id="featuredList" class="entry-row"></div>
+
+      <div class="explore-btn">
+        <button onclick="window.location.href = './languages.html'">
+          Explore More
+        </button>
+      </div>
+    </div>
+
+    <!-- 🌿 GK -->
+    <div class="section-header">Explore Arunachal</div>
+
+    <div class="gk-section">
+      <div class="gk-cards">
+        <div class="gk-card">
+          <h3>🌳 Flora & Fauna</h3>
+          <p>
+            Home to rare species like red panda and over 500 orchid varieties.
+          </p>
+        </div>
+
+        <div class="gk-card">
+          <h3>🏞️ Geography</h3>
+          <p>
+            Surrounded by mountains, rivers, and borders China, Bhutan &
+            Myanmar.
+          </p>
+        </div>
+
+        <div class="gk-card">
+          <h3>🎭 Culture</h3>
+          <p>Rich tribal traditions, festivals like Losar and Solung.</p>
+        </div>
+
+        <div class="gk-card">
+          <h3>👥 Tribes</h3>
+          <p>
+            Includes Adi, Nyishi, Apatani, Galo — each with unique identity.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 📦 MAIN APP (LANGUAGES / ENTRIES) -->
+    <div class="container">
+      <div id="languageSection" style="display: none">
+        <h2>Languages</h2>
+        <div id="languageList"></div>
+      </div>
+
+      <div id="entrySection" style="display: none">
+        <h2 id="entryTitle"></h2>
+        <div id="entryList" class="entry-row"></div>
+      </div>
+    </div>
+
+    <!-- 🔻 FOOTER -->
+    <div class="footer">
+      <p>© 2026 Digital Dictionary | Arunachal Pradesh</p>
+    </div>
+
+    <!-- 🧠 SCRIPT -->
+    <script type="module">
+      import {
+        loadLanguages,
+        loadEntriesByLanguage,
+        loadFeaturedEntries,
+      } from "./js/learner.js";
+
+      const hero = document.getElementById("heroSection");
+
+      window.goHome = (e) => {
+        if (e) e.preventDefault();
+
+        hero.style.display = "flex";
+        document.getElementById("languageSection").style.display = "none";
+        document.getElementById("entrySection").style.display = "none";
+
+        loadFeaturedEntries();
+      };
+
+      window.openLanguage = (id, name) => {
+        hero.style.display = "none";
+        document.getElementById("languageSection").style.display = "none";
+        document.getElementById("entrySection").style.display = "block";
+
+        document.getElementById("entryTitle").innerText = name;
+        loadEntriesByLanguage(id);
+      };
+
+      // INITIAL LOAD
+      goHome();
+    </script>
+  </body>
+</html>

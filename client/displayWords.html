@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Words</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <!-- 🔝 LOGO -->
+    <div class="top-logo">
+      <img src="./assets/ap_logo.png" alt="Logo" />
+    </div>
+
+    <!-- 🧭 NAVBAR -->
+    <div class="navbar">
+      <a href="./index.html">Home</a>
+      <a href="./languages.html">Languages</a>
+      <a href="./login.html">Login</a>
+    </div>
+
+    <!-- 📘 WORDS -->
+    <div class="container">
+      <h2 id="entryTitle"></h2>
+      <div id="entryList" class="entry-row"></div>
+    </div>
+
+    <!-- SCRIPT -->
+    <script type="module">
+      import { loadEntriesByLanguage } from "./js/learner.js";
+
+      const params = new URLSearchParams(window.location.search);
+      const langId = params.get("lang");
+      const name = params.get("name");
+
+      if (name) {
+        document.getElementById("entryTitle").innerText =
+          decodeURIComponent(name);
+      }
+
+      if (langId) {
+        loadEntriesByLanguage(langId);
+      }
+    </script>
+  </body>
+</html>

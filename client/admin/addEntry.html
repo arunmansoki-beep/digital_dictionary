@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Add Entry</title>
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+
+  <body>
+    <h2>Add Entry</h2>
+
+    <div class="form-container">
+      <!-- 🌐 LANGUAGE DROPDOWN -->
+      <h3>Select Language</h3>
+      <select id="languageSelect">
+        <option value="">Select Language</option>
+      </select>
+
+      <!-- 📝 WORD DETAILS -->
+      <h3>Word Details</h3>
+      <input type="text" id="word" placeholder="Word" />
+      <input type="text" id="transliteration" placeholder="Transliteration" />
+      <input type="text" id="meaning" placeholder="Meaning" />
+
+      <!-- 👤 RESOURCE PERSON -->
+      <h3>Resource Person Details</h3>
+      <input type="text" id="name" placeholder="Name" />
+      <input type="text" id="tribe" placeholder="Tribe" />
+      <input type="text" id="village" placeholder="Village" />
+      <input type="text" id="contact" placeholder="Contact" />
+      <label>Consent</label>
+      <select id="consent">
+        <option value="">Select Consent</option>
+        <option value="true">True</option>
+        <option value="false">False</option>
+      </select>
+
+      <!-- 📁 FILES -->
+      <h3>Upload Files</h3>
+
+      <label>Image</label>
+      <input type="file" id="image" />
+
+      <label>Audio</label>
+      <input type="file" id="audio" />
+
+      <br /><br />
+
+      <button onclick="addEntry()">Submit Entry</button>
+    </div>
+
+    <!-- 🔥 LOAD LANGUAGES -->
+    <script type="module">
+      import apiRequest from "../js/api.js";
+
+      const loadLanguages = async () => {
+        try {
+          const res = await apiRequest("/learner/languages");
+
+          const select = document.getElementById("languageSelect");
+
+          res.data.forEach((lang) => {
+            const option = document.createElement("option");
+            option.value = lang.id;
+            option.textContent = `${lang.id} - ${lang.name}`;
+            select.appendChild(option);
+          });
+        } catch (err) {
+          console.log(err);
+        }
+      };
+
+      loadLanguages();
+    </script>
+
+    <script type="module" src="../js/admin.js"></script>
+  </body>
+</html>

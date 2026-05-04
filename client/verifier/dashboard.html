@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Verifier Dashboard</title>
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+
+  <body>
+    <div class="admin-layout">
+      <!-- 🔵 SIDEBAR -->
+      <div class="sidebar">
+        <h2>Verifier</h2>
+
+        <a href="#" onclick="loadDashboard()">Home</a>
+        <a href="#" onclick="loadPendingEntries()">Pending Entries</a>
+        <!-- ✅ FIXED -->
+        <a href="#" onclick="logout()">Logout</a>
+      </div>
+
+      <!-- 🟢 MAIN CONTENT -->
+      <div class="main-content" id="content">
+        <h1>Dashboard</h1>
+
+        <!-- 📊 SUMMARY -->
+        <div class="dashboard-cards">
+          <div class="dash-card">
+            <h3>Total Pending</h3>
+            <p id="pendingCount">0</p>
+          </div>
+
+          <div class="dash-card">
+            <h3>Total Verified</h3>
+            <p id="approvedCount">0</p>
+            <!-- ✅ FIXED ID -->
+          </div>
+        </div>
+
+        <!-- 📋 ENTRY LIST (VERY IMPORTANT) -->
+        <div id="entryList" style="margin-top: 30px"></div>
+        <!-- ✅ ADDED -->
+      </div>
+    </div>
+
+    <script type="module">
+      import { loadDashboard, loadPendingEntries } from "../js/verifier.js";
+
+      // Make functions global for onclick
+      window.loadDashboard = loadDashboard;
+      window.loadPendingEntries = loadPendingEntries;
+
+      // Load dashboard by default
+      loadDashboard();
+    </script>
+  </body>
+</html>

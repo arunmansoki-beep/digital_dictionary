@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Login</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <div class="login-container">
+      <h2>Digital Dictionary Login</h2>
+
+      <select id="role">
+        <option value="">Select Role</option>
+        <option value="ADMIN">Admin</option>
+        <option value="VERIFIER">Verifier</option>
+      </select>
+
+      <input type="text" id="username" placeholder="Username" />
+      <input type="password" id="password" placeholder="Password" />
+
+      <button onclick="login()">Login</button>
+    </div>
+
+    <script type="module">
+      import apiRequest from "./js/api.js";
+
+      window.login = async () => {
+        const role = document.getElementById("role").value;
+        const username = document.getElementById("username").value;
+        const password = document.getElementById("password").value;
+
+        if (!role) {
+          alert("Select role");
+          return;
+        }
+
+        try {
+          const res = await apiRequest("/auth/login", "POST", {
+            username,
+            password,
+          });
+
+          if (role === "ADMIN") {
+            window.location.href = "/admin/dashboard.html";
+          } else if (role === "VERIFIER") {
+            window.location.href = "/verifier/dashboard.html";
+          }
+        } catch (err) {}
+      };
+    </script>
+  </body>
+</html>

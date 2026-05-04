@@ -1,0 +1,61 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+  <body>
+    <div class="admin-layout">
+      <!-- SIDEBAR -->
+      <div class="sidebar">
+        <h2>Admin</h2>
+        <a href="dashboard.html">Home</a>
+        <a href="addLanguage.html">Add Language</a>
+        <a href="addEntry.html">Add Entry</a>
+        <a href="addVerifier.html">Add Verifier</a>
+        <a href="#" onclick="logout()">Logout</a>
+      </div>
+
+      <!-- MAIN -->
+      <div class="main-content">
+        <h1>Dashboard Summary</h1>
+
+        <div id="stats"></div>
+
+        <h3>Entries per Language</h3>
+        <div id="languageStats"></div>
+      </div>
+    </div>
+
+    <script type="module">
+      import apiRequest from "../js/api.js";
+
+      const loadDashboard = async () => {
+        const res = await apiRequest("/admin/dashboard");
+
+        const data = res.data;
+
+        document.getElementById("stats").innerHTML = `
+    <div class="card">Languages: ${data.totalLanguages}</div>
+    <div class="card">Entries: ${data.totalEntries}</div>
+    <div class="card">Verifiers: ${data.totalVerifiers}</div>
+  `;
+
+        let html = "";
+        data.entriesPerLanguage.forEach((l) => {
+          html += `<div class="card">${l.name}: ${l.count}</div>`;
+        });
+
+        document.getElementById("languageStats").innerHTML = html;
+      };
+
+      window.logout = async () => {
+        const res = await apiRequest("/auth/logout", "POST");
+        alert(res.message);
+        window.location.href = "/index.html";
+      };
+
+      loadDashboard();
+    </script>
+  </body>
+</html>
